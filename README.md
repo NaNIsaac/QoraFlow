@@ -89,6 +89,7 @@ param:
   sdd: 1.3              # sample-detector distance [m]
   dps: 7.5e-05          # detector pixel size [m]
   beam_energy: 9        # keV
+  com_background: null  # edge or plane: subtract the ROI border before the centre of mass
   x1: 0                 # ROI (pixels) used by analyzing_main.py
   x2: 1
   y1: 2

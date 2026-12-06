@@ -10,6 +10,7 @@ Classes:
 """
 
 from pathlib import Path
+from typing import Literal
 
 from pydantic import BaseModel, Field
 
@@ -49,6 +50,8 @@ class ExpParams(BaseModel):
     sdd: float = 1.3
     dps: float = 7.5e-5
     beam_energy: float = 9.7
+    com_background: Literal["edge", "plane"] | None = None
+    com_edge_width: int = Field(3, ge=1)
 
 
 class ExpPaths(BaseModel):
