@@ -41,8 +41,10 @@ Checked with Python 3.13 (QoraFlow does not install on 3.14 yet, QoraFlow#25).
 At seeds 1, 2 and 3 the measured/injected shift ratio was 0.945 to 0.98 at every delay, so it is
 systematic, not noise. The centre of mass is taken on the raw ROI, which after dark subtraction
 still holds a flat background (about 0.175 per pixel at the ROI edge here); a flat background pulls
-the centre of mass toward the ROI centre. Subtracting the median of the ROI edge first gives 0.724,
-1.295 and 1.429 px, the injected shift within noise. The on/off ratio scatters by up to 0.03
+the centre of mass toward the ROI centre. Subtracting the median of the ROI edge first
+(`analyze_by_roi(roi, background="edge")`, here `run(background="edge")` in `run.py`) gives 0.729,
+1.312 and 1.442 px at 2, 6 and 10 ps, the injected shift within noise; `background="plane"` gives
+0.740, 1.312 and 1.438 px. The on/off ratio scatters by up to 0.03
 between seeds with no consistent sign.
 
 ## What the test checks

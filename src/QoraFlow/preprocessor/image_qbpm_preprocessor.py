@@ -17,6 +17,10 @@ from .generic_preprocessors import (
 ImagesQbpm = tuple[npt.NDArray, npt.NDArray]
 ImagesQbpmProcessor = Callable[[ImagesQbpm], ImagesQbpm]
 
+# Fixed, not derived from param.beam_energy; the repository does not record where 9.8 comes from,
+# so whether it should follow the beam energy is open (QoraFlow#41).
+LSB = 9.8
+
 
 def make_qbpm_roi_normalizer(roi_rect: RoiRectangle | None) -> ImagesQbpmProcessor:
 
@@ -117,7 +121,7 @@ def lsb_quantization(images_qbpm: ImagesQbpm) -> ImagesQbpm:
     Returns:
     - tuple[np.ndarray, np.ndarray]: A tuple containing the LSB-quantized images and the original Qbpm values.
     """
-    return np.floor(images_qbpm[0] / 9.8) * 9.8, images_qbpm[1]
+    return np.floor(images_qbpm[0] / LSB) * LSB, images_qbpm[1]
 
 
 def remove_outliers_using_ransac(images_qbpm: ImagesQbpm) -> ImagesQbpm:

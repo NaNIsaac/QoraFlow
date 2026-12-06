@@ -57,8 +57,9 @@ delay in the output, so `merge_num` should match the number of repeats per delay
 
 - `raw`: nothing; the frames are averaged as read.
 - `LND`: three steps in this order, on each chunk:
-  1. **LSB quantization.** Each pixel is rounded down to a multiple of 9.8, a constant in the
-     code (`lsb_quantization`); it is not derived from `param.beam_energy`.
+  1. **LSB quantization.** Each pixel is rounded down to a multiple of `LSB` = 9.8
+     (`lsb_quantization`). The value is fixed and not derived from `param.beam_energy`; whether
+     it should follow the beam energy is open (QoraFlow#41).
   2. **QBPM normalization with shot filtering** (`make_qbpm_roi_normalizer`). Shots whose QBPM
      value lies outside the chunk's mean ± 2 standard deviations are dropped. For the rest, the
      ratio of ROI sum to QBPM is formed, and shots whose ratio lies more than 0.3 standard
