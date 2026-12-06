@@ -4,12 +4,17 @@ A Gaussian peak 5 px right of the ROI centre moves 1 px and drops to 0.75 in las
 examples/synthetic_pump_probe. Noise free. Units: pixels.
 """
 
+import ast
+from pathlib import Path
+
 import numpy as np
 import pytest
+from pydantic import ValidationError
 from roi_rectangle import RoiRectangle
 
 from QoraFlow.analyzer import core
 from QoraFlow.analyzer.core import DataAnalyzer, edge_background
+from QoraFlow.config.definitions import ExpParams
 
 H = W = 40
 SIGMA = 3.0
@@ -82,3 +87,23 @@ def test_plane_is_exact_on_a_plane():
 def test_unknown_method():
     with pytest.raises(ValueError, match="unknown background method"):
         edge_background(np.zeros((1, H, W)), "mean")
+
+
+def test_config_selects_the_background_for_the_pipeline():
+    assert ExpParams().com_background is None
+    assert ExpParams(com_background="plane", com_edge_width=5).com_edge_width == 5
+    for bad in ({"com_background": "median"}, {"com_edge_width": 0}):
+        with pytest.raises(ValidationError):
+            ExpParams(**bad)
+    script = Path(__file__).parents[1] / "scripts" / "analyzing_main.py"
+    calls = [
+        node
+        for node in ast.walk(ast.parse(script.read_text(encoding="utf-8")))
+        if isinstance(node, ast.Call) and getattr(node.func, "attr", "") == "analyze_by_roi"
+    ]
+    assert len(calls) == 1
+    passed = {k.arg: ast.unparse(k.value) for k in calls[0].keywords}
+    assert passed == {
+        "background": "config.param.com_background",
+        "edge_width": "config.param.com_edge_width",
+    }

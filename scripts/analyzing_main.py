@@ -67,7 +67,11 @@ def main() -> None:
         roi_rect: RoiRectangle = RoiRectangle.from_tuple(roi)
 
         # Analyze data within the selected ROI
-        data_df: DataFrame = processor.analyze_by_roi(roi_rect)
+        data_df: DataFrame = processor.analyze_by_roi(
+            roi_rect,
+            background=config.param.com_background,
+            edge_width=config.param.com_edge_width,
+        )
 
         # Define save directory
         output_dir: Path = make_run_scan_dir(

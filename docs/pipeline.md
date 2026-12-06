@@ -100,7 +100,9 @@ each of `poff` and `pon`:
 pixels of the ROI (their median, or a least-squares plane through them) from each ROI image
 before the centre of mass is taken; the intensities are not affected. The
 [first run](index.md#first-run) shows what it changes on synthetic data, and the docstring of
-`edge_background` says when each estimate fails.
+`edge_background` says when each estimate fails. `scripts/analyzing_main.py` takes both from the
+config, `param.com_background` (default `null`, no subtraction) and `param.com_edge_width`
+(default 3).
 
 Clipping keeps the positive half of zero-mean background noise. That floor pulls the centre of
 mass towards the ROI centre, and more for the noisier state, so with clipping a pump off frame
